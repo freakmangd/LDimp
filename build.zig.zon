@@ -1,0 +1,18 @@
+.{
+    .name = .LDimp,
+    .version = "0.0.1",
+    .dependencies = .{
+        .sdl = .{
+            .url = "git+https://github.com/castholm/SDL.git#1994ca5dbad5a3e3c670a9ab8533d86cfd97bdc0",
+            .hash = "sdl-0.2.6+3.2.20-7uIn9NgjfwHH5a6HhyLHat2nHU3OP5B05QHhKJKuxEex",
+        },
+        .zgui = .{
+            .path = "../zgui",
+            //.url = "git+https://github.com/freakmangd/zgui#e812c3835a200e9b01fa0448ffd35d11ff1e3599",
+            //.hash = "zgui-0.6.0-dev--L6sZDZ_aQBSZKr4KfMT28xAv0XwSkuY2bQqr9GbKqoP",
+        },
+    },
+    .minimum_zig_version = "0.15.0-dev.1438+242102f9d",
+    .paths = .{""},
+    .fingerprint = 0x88071946143db58e,
+}
