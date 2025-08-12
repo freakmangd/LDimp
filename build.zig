@@ -19,7 +19,7 @@ pub fn build(b: *std.Build) void {
 
     const zgui = b.dependency("zgui", .{
         .shared = false,
-        .backend = .sdl3,
+        .backend = .sdl3_renderer,
     });
     mod.addImport("zgui", zgui.module("root"));
     mod.linkLibrary(zgui.artifact("imgui"));

@@ -12,6 +12,7 @@ const AppState = struct {
     debug_allocator: std.heap.DebugAllocator(.{}),
     window: *c.SDL_Window,
     renderer: *c.SDL_Renderer,
+    viewport_cam: c.SDL_Rect,
 
     pub fn allocator(self: *AppState) std.mem.Allocator {
         return self.debug_allocator.allocator();
@@ -21,13 +22,17 @@ const AppState = struct {
 fn init(appstate_ptr: *?*anyopaque, _: [][*:0]u8) !c.SDL_AppResult {
     var dba: std.heap.DebugAllocator(.{}) = .{};
     errdefer _ = dba.deinit();
-    const gpa = dba.allocator();
 
-    const appstate = try gpa.create(AppState);
-    errdefer gpa.destroy(appstate);
+    const appstate = try dba.allocator().create(AppState);
+    errdefer dba.allocator().destroy(appstate);
+
+    appstate.* = .{
+        .debug_allocator = dba,
+        .window = undefined,
+        .renderer = undefined,
+        .viewport_cam = .{},
+    };
     appstate_ptr.* = appstate;
-
-    defer appstate.debug_allocator = dba;
 
     try errify(c.SDL_SetAppMetadata("LDimp", "0.0.0", "application.freakmangd.LDimp"));
     try errify(c.SDL_Init(c.SDL_INIT_VIDEO | c.SDL_INIT_AUDIO | c.SDL_INIT_GAMEPAD));
@@ -36,8 +41,10 @@ fn init(appstate_ptr: *?*anyopaque, _: [][*:0]u8) !c.SDL_AppResult {
     errdefer c.SDL_DestroyWindow(appstate.window);
     errdefer c.SDL_DestroyRenderer(appstate.renderer);
 
-    zgui.init(gpa);
-    zgui.backend.initGPU(appstate.window);
+    zgui.init(appstate.debug_allocator.allocator());
+    _ = zgui.io.addFontFromFile("assets/VictorMono-Regular.ttf", 16.0);
+    _ = zgui.io.getFontsTextDataAsRgba32();
+    zgui.backend.init(appstate.window, appstate.renderer);
 
     std.debug.print("window pointer :: {*}\n", .{appstate.window});
 
@@ -45,23 +52,14 @@ fn init(appstate_ptr: *?*anyopaque, _: [][*:0]u8) !c.SDL_AppResult {
 }
 
 fn iterate(appstate: *AppState) !c.SDL_AppResult {
-    const now = @as(f64, @floatFromInt(c.SDL_GetTicks())) / 1000.0;
+    zgui.backend.newFrame(800, 600);
 
-    const red = (0.5 + 0.5 * c.SDL_sin(now));
-    const green = (0.5 + 0.5 * c.SDL_sin(now + c.SDL_PI_D * 2 / 3));
-    const blue = (0.5 + 0.5 * c.SDL_sin(now + c.SDL_PI_D * 4 / 3));
-    try errify(c.SDL_SetRenderDrawColorFloat(appstate.renderer, @floatCast(red), @floatCast(green), @floatCast(blue), c.SDL_ALPHA_OPAQUE_FLOAT));
+    _ = zgui.begin("ajfiaowf", .{});
+    zgui.text("lol.", .{});
+    zgui.end();
 
     try errify(c.SDL_RenderClear(appstate.renderer));
-
-    zgui.backend.newFrame();
-    zgui.bulletText(
-        "Average :  {d:.3} ms/frame ({d:.1} fps)",
-        .{ 10, 10 },
-    );
-    zgui.bulletText("W, A, S, D :  move camera.", .{});
-    zgui.spacing();
-
+    zgui.backend.draw(appstate.renderer);
     try errify(c.SDL_RenderPresent(appstate.renderer));
 
     return c.SDL_APP_CONTINUE;
@@ -69,6 +67,7 @@ fn iterate(appstate: *AppState) !c.SDL_AppResult {
 
 fn onEvent(appstate: *AppState, event: *c.SDL_Event) !c.SDL_AppResult {
     _ = appstate;
+    _ = zgui.backend.processEvent(event);
 
     if (event.type == c.SDL_EVENT_QUIT) {
         return c.SDL_APP_SUCCESS;
@@ -82,6 +81,8 @@ fn onQuit(appstate: *AppState, result: anyerror!c.SDL_AppResult) void {
     _ = result catch |err| {
         std.log.err("SDL Error: {}", .{err});
     };
+
+    zgui.deinit();
 }
 
 pub fn main() !u8 {
