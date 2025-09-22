@@ -1,0 +1,78 @@
+[
+  {
+    "name": "NewEntity",
+    "components": [
+      {
+        "name": "Test",
+        "properties": {
+          "SignedInt": 0,
+          "Float": 230.39999389648438,
+          "Bool": false,
+          "String": "eh\u0000",
+          "StringMultiline": "adwad\u0000",
+          "SignedIntArray": [
+            0,
+            -1,
+            35
+          ],
+          "FloatArray": [
+            0,
+            1,
+            0
+          ],
+          "BoolArray": [
+            false,
+            true,
+            false
+          ],
+          "StringArray": [
+            "a",
+            "b",
+            "c"
+          ],
+          "LongFloatArray": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            0,
+            3
+          ]
+        }
+      },
+      {
+        "name": "Transform",
+        "properties": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "rotation": [
+            0,
+            0,
+            0
+          ],
+          "scale": [
+            1,
+            1,
+            1
+          ]
+        }
+      },
+      {
+        "name": "Model",
+        "properties": {
+          "path": "\u0000"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,26 @@
+{
+    "components": [
+        {
+            "name": "Test",
+            "properties": {
+                {
+                    "name": "SignedInt",
+            },
+        },
+
+            // .{
+            //        .type = .{ .custom = "eh" },
+            //        .properties = comptime &.{
+            //            .{ .name = "fuck", .default = .{ .integer = .{ .value = 0, .min = 0, .max = 255 } } },
+            //            .{ .name = "gay", .default = .{ .float = 0 } },
+            //            .{ .name = "is_fucked", .default = .{ .bool = false } },
+            //            .{ .name = "nameish", .default = .{ .string = .{ .value = "eh", .multiline = false } } },
+            //            .{ .name = "nameish 2", .default = .{ .string = .{ .value = "", .multiline = true } } },
+            //            .{ .name = "stuffs", .default = .{ .array = .{ .integer = &.{ .fullRange(0), .fullRange(-1), .fullRange(35) } } } },
+            //            .{ .name = "stuffs", .default = .{ .array = .{ .float = &.{ 0, 1, 0 } } } },
+            //            .{ .name = "stuffs", .default = .{ .array = .{ .bool = &.{ false, true, false } } } },
+            //            .{ .name = "stuffs", .default = .{ .array = .{ .string = &.{ .init("a"), .init("b"), .init("c") } } } },
+            //        },
+            //    }
+    ],
+}
